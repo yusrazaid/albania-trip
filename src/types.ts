@@ -14,11 +14,13 @@ export interface Waypoint {
   leg: number;
   day: number;
   time: string;
-  elevation?: string;
-  driveTimeFromPrev?: string;
+  elevation: string;
+  elevationMeters: number;
+  driveTimeFromPrev: string;
   highlights: string[];
   tips: string;
-  type: 'airport' | 'castle' | 'city' | 'ruins' | 'pass' | 'lagoon' | 'canyon';
+  googleMapsUrl?: string;
+  type: 'airport' | 'castle' | 'city' | 'ruins' | 'pass' | 'lagoon' | 'canyon' | 'thermal' | 'feast';
 }
 
 export interface ScheduleItem {
@@ -40,6 +42,8 @@ export interface DayItinerary {
   subtitle: string;
   hotel: string;
   breakfastIncluded: boolean;
+  driveSummary: string;
+  googleMapsLegUrl: string;
   schedule: ScheduleItem[];
 }
 
@@ -50,6 +54,20 @@ export interface BudgetItem {
   status: string;
   statusType: 'paid' | 'booked' | 'desk' | 'pool' | 'settled';
   details: string;
+}
+
+export interface VerifiedHotelBooking {
+  night: number;
+  dates: string;
+  city: string;
+  name: string;
+  rooms: string;
+  priceGbp: number;
+  status: string;
+  cancellation: string;
+  breakfastIncluded: boolean;
+  parkingNote: string;
+  checkInNote?: string;
 }
 
 export interface TravelerSeat {
