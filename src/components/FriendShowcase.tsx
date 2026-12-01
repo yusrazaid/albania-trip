@@ -29,7 +29,6 @@ import {
   REMAINING_BUDGET,
   VERIFIED_TRAVEL_LOGISTICS,
 } from '../data/expeditionData';
-import { VanSeatingRoster } from './VanSeatingRoster';
 import { FeastSimulator } from './FeastSimulator';
 import { RouteMapVisualizer } from './RouteMapVisualizer';
 import { getScheduleIcon } from '../utils/scheduleIcon';
@@ -196,11 +195,11 @@ export const FriendShowcase: React.FC<FriendShowcaseProps> = ({
             </a>
 
             <a
-              href="#van-seating"
+              href="#itinerary"
               className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs shadow-lg shadow-sky-500/20 transition-all"
             >
-              <Car className="w-4 h-4" />
-              <span>8-Seat Van Roster</span>
+              <CalendarDays className="w-4 h-4" />
+              <span>Day-by-Day Itinerary</span>
             </a>
 
             <a
@@ -453,25 +452,7 @@ export const FriendShowcase: React.FC<FriendShowcaseProps> = ({
         </div>
       </section>
 
-      {/* 3. INTERACTIVE VAN CABIN & SEAT CLAIMER */}
-      <section>
-        <div className="flex items-center justify-between mb-3">
-          <div>
-            <span className="text-xs font-bold text-sky-400 uppercase tracking-wider">
-              Group Roster & Cabin
-            </span>
-            <h2 className="text-xl font-bold text-white">
-              {EXPEDITION_META.vehicleShort} — 8-Seat Plan
-            </h2>
-          </div>
-          <span className="text-xs text-slate-400 hidden sm:inline">
-            Ref: {EXPEDITION_META.vehicleBookingRef} • Automatic • Fuel: PETROL
-          </span>
-        </div>
-        <VanSeatingRoster />
-      </section>
-
-      {/* 4. ROUTE & ELEVATION VISUALIZER */}
+      {/* 3. ROUTE & ELEVATION VISUALIZER */}
       <section>
         <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
           <div>

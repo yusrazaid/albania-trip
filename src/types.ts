@@ -70,23 +70,6 @@ export interface VerifiedHotelBooking {
   checkInNote?: string;
 }
 
-export interface TravelerSeat {
-  seatId: string;
-  row: number; // 1 = Front, 2 = Middle, 3 = Back
-  position: 'driver' | 'passenger' | 'left' | 'center' | 'right';
-  travelerName: string;
-  role: string;
-  isClaimed: boolean;
-  isLocked?: boolean;
-  notes?: string;
-  checklist?: {
-    passport: boolean;
-    warmLayers: boolean;
-    hikingFootwear: boolean;
-    appetite: boolean;
-  };
-}
-
 export interface DiningItem {
   id: string;
   name: string;
